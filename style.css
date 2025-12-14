@@ -1,0 +1,705 @@
+:root {
+    --bg-color: #2c3e50;
+    --text-color: #ecf0f1;
+    --accent-red: #e74c3c;
+    --accent-green: #2ecc71;
+    --board-bg: #34495e;
+    --tile-border: #7f8c8d;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.7)), /* 背景圖壓暗 */
+        url("./images/background.jpg");
+    background-size: cover;
+    background-position: center;
+    color: var(--text-color);
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-container {
+    display: flex;
+    height: 100%;
+}
+
+/* 左側儀表板 */
+.dashboard {
+    width: 600px;
+    background-color: rgba(234, 9, 9, 0);
+    padding: 20px;
+    border-right: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    overflow-y: auto;
+    font-size: 2em;
+}
+
+/* === 儀表板基本樣式 === */
+.dashboard h3 { 
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+.dashboard .stats-group { 
+    padding: 20px; 
+    border-radius: 8px; 
+}
+
+/* 年份顯示區塊 */
+.dashboard .year-stats {
+    background: rgba(255, 255, 255, 0.18); 
+    border: 2px solid #fff6d4 ;
+    box-shadow: 
+        0 0 5px #fff6d4, 
+        0 0 10px #fffae7,
+        inset 0 0 5px #fff6d4, 
+        inset 0 0 10px #fffae7;
+}
+/* === 年份顯示區 === */
+.year-display {
+    font-size: 1em;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #ffe684;
+    text-shadow: 0 0 2px #ffdd57, 0 0 4px #ffd738;
+}
+.dashboard .danger { 
+    color: #ffb114; 
+    font-weight: bold;
+    text-shadow: 0 0 5px #ffb114;
+}
+
+/* 玩家數據區塊 */
+.dashboard .player-stats {
+    background: rgba(255, 255, 255, 0.18); 
+    border: 4px solid #d5fdff;
+    box-shadow: 
+    0 0 5px #d5fdff, 
+    0 0 10px #d6feff,
+    inset 0 0 5px #d5fdff, 
+    inset 0 0 10px #d6feff;
+}
+
+/* NPC房東區塊 */
+.dashboard .npc-stats-group {
+    background: rgba(255, 255, 255, 0.18); 
+    border: 4px solid #f7eaff;
+    box-shadow: 
+    0 0 5px #edd0ff, 
+    0 0 10px #f4d7ff,
+    inset 0 0 5px #d18aff,
+    inset 0 0 10px #e29bff;
+}
+
+
+
+/* === 玩家區樣式 === */
+/* 玩家 - 照片和名字橫向排列 */
+.player-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.dashboard .player-name {
+    font-size: 1.2em;
+    margin: 0;
+    color: #b4fff5;
+    text-shadow: 0 0 2px #94ffff, 0 0 4px #05c3ca;
+}
+
+/* 玩家數據標籤 */
+.player-stat-label {
+    font-weight: normal;
+    color: #ffffff; 
+    text-shadow: 0 0 8px #ffffff;
+}
+
+/* 玩家數據數值 */
+.stat-value { 
+    font-weight: bold; 
+    color: #ffffff; 
+    text-shadow: 0 0 3px #fffaeb;
+}
+
+/* 目前存款數值 */
+.dashboard .highlight { 
+    color: #70fff8; 
+    font-weight: bold; 
+    text-shadow: 0 0 5px #05c3ca, 0 0 10px #70fff8;
+}
+
+
+/* 進度條標籤 */
+.progress-label {
+    margin-top: 10px;
+    font-size: 1em;
+    color: #edd0ff;
+    text-shadow: 0 0 5px #d18aff, 0 0 10px #e29bff;
+}
+
+/* 進度條樣式 */
+progress { 
+    width: 100%; 
+    height: 15px;
+    -webkit-appearance: none;
+    appearance: none;
+}
+progress::-webkit-progress-bar { 
+    background-color: #cecece; 
+    border-radius: 5px; 
+}
+progress::-webkit-progress-value { 
+    background-color: #edd0ff; 
+    border-radius: 5px; 
+    box-shadow: 0 0 5px #d18aff, 0 0 10px #e29bff;
+}
+progress::-moz-progress-bar {
+    background-color: #edd0ff;
+    border-radius: 5px;
+}
+
+/* === NPC 房東區樣式 === */
+.dashboard .npc-stats-group { 
+    color: #f1e0ff;
+    text-shadow: 0 0 2px #e1c2ff, 0 0 5px #e0bcff; 
+}
+
+.dashboard .npc-stats-group .label { 
+    color: #f1e0ff; 
+    font-weight: 500;
+    text-shadow: 0 0 2px #b56bff, 0 0 5px #c789ff;
+}
+
+.dashboard .npc-stats-group .value { 
+    color: #c0f3ff; 
+    font-weight: bold;
+    text-shadow: 0 0 2px #b3e8ff, 0 0 4px #46edf6;
+}
+
+/* === 共用：角色照片 === */
+.npc-photo {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+    margin: 0;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px #b56bff44;
+}
+
+/* 右側遊戲區 */
+.game-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.game-header { /* Logo 圖片 — 絕對定位於棋盤上方中央 */
+    text-align: center;
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    height: 500px;
+    z-index: 5; /* 確保顯示在棋盤上方 */
+    /* 使用背景圖片顯示 logo */
+    background-image: url("./images/logo.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+
+.message-box { /* 狀態訊息方塊 — 絕對定位於棋盤下方中央 */
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: #000;
+    color: #fff;
+    padding: 20px 30px;
+    border-radius: 5px;
+    width: auto;
+    min-width: 400px;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #f1c40f; /* 黃色邊框突顯重要訊息 */
+    z-index: 5;
+    font-size: 2em;
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+/* 棋盤 Grid 佈局 (6x6 環狀) */
+.board-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 300px);  /* 寬 */
+    grid-template-rows: repeat(6, 230px);  /* 高 */
+    gap: 20px;
+    background-color: transparent; /* 棋盤背景透明 */
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.tile { /* 小格子 */
+    background-color: transparent;
+    color: #ffffff;
+    font-size: 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    padding: 2px;
+    border-radius: 2px;
+}
+
+/* 格子中的圖片樣式 */
+.tile-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 50%;
+    margin-bottom: 10px; /* 圖片與文字間距 */
+}
+
+.tile-start {
+    background-color: transparent;
+    font-weight: bold;
+    border: 3px solid #fff1ba; /* 黃色邊框表示起點 */
+    box-shadow:
+    0 0 5px #eabb00, 
+    0 0 10px #fff1ba,
+    inset 0 0 5px #eabb00,
+    inset 0 0 10px #eabb00;
+}
+.tile-chance { /* 命運格 */
+    background-color: transparent;
+    color: #ffffff;
+    font-weight: bold;
+    border: 3px solid #d8fffc;
+    box-shadow:
+    0 0 5px #00ddcb, 
+    0 0 10px #d8fffc,
+    inset 0 0 5px #00ddcb,
+    inset 0 0 10px #d8fffc;
+}
+.tile-land {
+    background-color: transparent;
+    border: 3px solid #dfc5ff; 
+    box-shadow:
+    0 0 5px #6500e1, 
+    0 0 10px #dfc5ff,
+    inset 0 0 5px #6500e1,
+    inset 0 0 10px #dfc5ff;
+}
+
+/* .owner-badge {
+    position: absolute;
+    top: 0;
+    left: 0;
+    font-size: 20px;
+    background: #333;
+    color: #fff;
+    padding: 1px 3px;
+} */
+
+.tile-price { font-weight: normal; color: #b4fff5;
+    text-shadow: 0 0 2px #00e2e2, 0 0 4px #b4fff5; margin-top: 2px; }
+
+/* 玩家棋子 */
+.player-piece {
+    width: 40px;
+    height: 40px;
+    background-color: #ff2f00;
+    border-radius: 50%;
+    border: 4px solid white;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 10px rgba(0,0,0,0.8);
+    z-index: 10;
+    transition: all 0.2s;
+}
+
+/* 控制按鈕 */
+.controls { /* 將控制按鈕絕對定位於棋盤中央 */
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 6; /* 高於棋盤，低於可能的 modals */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-roll {
+    padding: 12px 32px;
+    font-size: 30px;
+    background-color: transparent;
+    color: #6affa8;
+    border: 3px solid #6affa8;
+    border-radius: 50px;
+    cursor: pointer;
+    /* 多層 box-shadow 製造霓虹光暈效果 */
+    box-shadow: 
+        0 0 10px #6affa8,
+        0 0 30px #05ca57,
+        inset 0 0 10px rgba(106, 255, 168, 0.3);
+    transition: transform 0.1s, box-shadow 0.1s, text-shadow 0.1s;
+    text-shadow: 0 0 10px #6affa8;
+}
+.btn-roll:hover {
+    /* hover 時加強霓虹效果 */
+    box-shadow: 
+        0 0 20px #6affa8,
+        0 0 35px #05ca57,
+        inset 0 0 15px rgba(106, 255, 168, 0.5);
+    text-shadow: 0 0 15px #6affa8, 0 0 25px #05ca57;
+}
+.btn-roll:active { transform: scale(0.95); }
+.btn-roll:disabled { background-color: #95a5a6; cursor: not-allowed; }
+
+/* 遊戲結束視窗 */
+.modal {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+}
+.modal-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: white;
+    font-size: 40px;
+    padding: 40px;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* 背景圖容器 */
+.modal-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+} 
+
+/* 成功時的背景圖 */
+.modal-success .modal-bg {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5)),
+        url("./images/background.jpg");
+    z-index: 1;
+}
+
+/* 失敗時的背景圖 */
+.modal-failure .modal-bg {
+    background-image: 
+        linear-gradient(rgba(0, 0, 0, 0.5)),
+        url("./images/fail_background.jpg");
+    z-index: 1;
+}
+
+/* 玩家圖片 - 滿版顯示 */
+.modal-player-img {
+    position: absolute;
+    top: 0;
+    left: -500px;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: 50% 30%;
+
+}
+
+/* 成功時的玩家圖 */
+.modal-success .modal-player-img {
+    background-image: url("./images/player_win.png");
+    z-index: 2;
+}
+
+/* 成功結束 */
+.modal-success h1 { /* 成功遊戲結束 */
+    margin-top: 10%;
+    position: relative;
+    z-index: 3;
+    left:400px;
+    color:  #ffffff;
+    text-shadow:  0 0 3px #00ddcb, 0 0 6px #d8fffc;
+}
+.modal-success h2 {  /* 「挑戰成功」 */
+    margin-top: 0;
+    position: relative;
+    z-index: 3;
+    left:400px;
+    color:  #ffffff;
+    text-shadow:  0 0 3px #00ddcb, 0 0 6px #d8fffc;
+}
+.modal-success p { /* 成功結束說明文字 */
+    position: relative;
+    z-index: 3;
+    left:400px;
+    color:  #cafffb;
+    text-shadow:  0 0 3px #00ddcb, 0 0 6px #d8fffc;
+}
+
+/* 失敗結束 */
+
+.modal-failure h1 { /* 失敗遊戲結束 */
+    margin-top: 10%;
+    position: relative;
+    z-index: 3;
+    left:400px;
+    color:  #ffffff;
+    text-shadow:  0 0 3px #6f00ff, 0 0 6px #eee2ff;
+}
+.modal-failure h2 {  /* 「挑戰失敗」 */
+    margin-top: 0;
+    position: relative;
+    z-index: 3;
+    left:400px;
+    color:  #ffffff;
+    text-shadow:  0 0 3px #6f00ff, 0 0 6px #eee2ff;
+}
+.modal-failure p { /* 失敗結束說明文字 */
+    position: relative;
+    z-index: 3;
+    left:400px;
+    color: #f1e6ff;
+    text-shadow: 0 0 4px #6500e1, 0 0 7px #f1e6ff;
+}
+/* 失敗時的玩家圖 */
+.modal-failure .modal-player-img {
+    background-image: url("./images/player_lose.png");
+    z-index: 2;
+}
+
+/* 「這十年來...」的樣式 */
+.modal-timeline {
+    font-size: 1em;
+    color: #ffffff;
+    margin-top: 20px;
+}
+
+.modal-btn {
+    margin-top: 20px;
+    padding: 12px 32px;
+    background-color: transparent;
+    color: #ffe66a;
+    border: 3px solid #ffe66a;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 30px;
+    position: relative;
+    z-index: 3;
+    left: 400px;
+    /* 多層 box-shadow 製造霓虹光暈效果 */
+    box-shadow: 
+        0 0 10px #ffe66a,
+        0 0 30px #ffdd57,
+        inset 0 0 10px rgba(255, 230, 106, 0.3);
+    transition: transform 0.1s, box-shadow 0.1s, text-shadow 0.1s;
+    text-shadow: 0 0 10px #ffe66a;
+}
+.modal-btn:hover {
+    /* hover 時加強霓虹效果 */
+    box-shadow: 
+        0 0 20px #ffe66a,
+        0 0 35px #ffdd57,
+        inset 0 0 15px rgba(255, 230, 106, 0.5);
+    text-shadow: 0 0 15px #ffe66a, 0 0 25px #ffdd57;
+}
+.modal-btn:active {
+    transform: scale(0.95);
+}
+
+/* 開始說明頁 */
+.start-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 背景影片 */
+.start-modal-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(0.4);
+}
+
+/* 內容容器 */
+.start-modal-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: -100px;
+    width : 1800px;
+}
+
+/* Logo */
+.start-modal-logo {
+    width: 800px;
+    height: auto;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.5));
+}
+
+/* 說明文字 */
+.start-modal-text {
+    font-size: 33px;
+    color: white;
+    line-height: 1.8;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    margin-top: -30px;
+    width: 1000px;
+}
+
+/* 開始按鈕 */
+.start-modal-btn {
+    padding: 15px 50px;
+    margin-top: 30px;
+    background-color: transparent;
+    color: #ffe66a;
+    border: 3px solid #ffe66a;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 32px;
+    box-shadow: 
+        0 0 15px #ffe66a,
+        0 0 35px #ffdd57,
+        inset 0 0 10px rgba(255, 230, 106, 0.3);
+    transition: transform 0.1s, box-shadow 0.1s, text-shadow 0.1s;
+    text-shadow: 0 0 10px #ffe66a;
+}
+
+.start-modal-btn:hover {
+    box-shadow: 
+        0 0 25px #ffe66a,
+        0 0 45px #ffdd57,
+        inset 0 0 15px rgba(255, 230, 106, 0.5);
+    text-shadow: 0 0 15px #ffe66a, 0 0 25px #ffdd57;
+}
+
+.start-modal-btn:active {
+    transform: scale(0.95);
+}
+
+/* 結束說明頁 */
+.ending-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 300;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 背景影片 */
+.ending-modal-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    filter: brightness(0.4);
+}
+
+/* 內容容器 */
+.ending-modal-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+    width:2000px;
+}
+
+/* 說明文字 */
+.ending-modal-text {
+    font-size: 32px;
+    color: white;
+    line-height: 2;
+    text-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+    max-width: 2000px;
+    width: 90%;
+}
+
+/* 再玩一次按鈕 */
+.ending-modal-btn {
+    padding: 15px 50px;
+    background-color: transparent;
+    color: #ffe66a;
+    border: 3px solid #ffe66a;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 32px;
+    box-shadow: 
+        0 0 15px #ffe66a,
+        0 0 35px #ffdd57,
+        inset 0 0 10px rgba(255, 230, 106, 0.3);
+    transition: transform 0.1s, box-shadow 0.1s, text-shadow 0.1s;
+    text-shadow: 0 0 10px #ffe66a;
+}
+
+.ending-modal-btn:hover {
+    box-shadow: 
+        0 0 25px #ffe66a,
+        0 0 45px #ffdd57,
+        inset 0 0 15px rgba(255, 230, 106, 0.5);
+    text-shadow: 0 0 15px #ffe66a, 0 0 25px #ffdd57;
+}
+
+.ending-modal-btn:active {
+    transform: scale(0.95);
+}

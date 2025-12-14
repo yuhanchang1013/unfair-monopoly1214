@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生存模擬：買不起房的世代</title> <!-- 瀏覽器分頁顯示的字 -->
+    <link rel="stylesheet" href="style.css"> <!-- 連結CSS -->
+</head>
+<body>
+
+    <div class="main-container">
+        <div id="dashboard" class="dashboard">
+            </div>
+
+        <div class="game-area">
+            <div class="game-header"> <!-- Logo 空容器，背景由 CSS 控制 -->
+            </div>
+            <div id="message-box" class="message-box">歡迎來到現實世界，<br>請按擲骰子開始...</div>
+
+            <div id="game-board" class="board-grid">
+                </div>
+
+            <div class="controls">
+                <button id="roll-btn" class="btn-roll">🎲 擲骰子 (前進)</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./src/index.js"></script>
+</body>
+</html>
